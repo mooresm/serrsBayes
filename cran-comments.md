@@ -4,25 +4,26 @@ This is a bug-fix release. The CRAN checks for 0.6-1 are showing a NOTE on
 
 * Native routines are now called via registered symbols instead of character strings
 * `R_forceSymbols(dll, TRUE)` is now called when the package is loaded
+* changed Zenodo link in README to fix NOTE
 
 ## Test environments
 
-* local: macOS (aarch64), R 4.6.1, Apple clang 21 with OpenMP (1, 2 and 8 threads give identical results)
-* R-hub v2 (`rhub::rhub_check()`): linux, macos, windows, gcc-asan, gcc16
-  + <https://github.com/mooresm/serrsBayes/actions/runs/39572089082>
-* R-hub v2 valgrind
-  + <https://github.com/mooresm/serrsBayes/actions/runs/39574011600>
+* local: macOS (aarch64), R 4.6.1, Apple clang 21 with OpenMP
+* GitHub Actions R-CMD-check workflow: ubuntu (devel, release, oldrel-1), macos (release), windows (release)
+  + <https://github.com/mooresm/serrsBayes/actions/runs/52697835559>
+* R-hub v2 (`rhub::rhub_check()`) gcc16 (R-devel, Fedora Linux 44)
+  + <https://github.com/mooresm/serrsBayes/actions/runs/52697861279>
 * win-builder (`devtools::check_win_devel()`)
-  + <https://win-builder.r-project.org/zskFojqMH23b/00check.log>
-
-valgrind: 0 bytes definitely lost in both the examples and the tests; 
-one block of 368-384 bytes 'possibly lost' in libgomp thread-local storage, 
-allocated when OpenMP creates its thread pool. 
-This is a known valgrind false positive for OpenMP.
+  + <https://win-builder.r-project.org/Snu5WHkL8nyY/00check.log>
 
 ## R CMD check results
 
-There were no ERRORs, WARNINGs nor NOTEs.
+There were no ERRORs or WARNINGs.
+
+There was 1 NOTE:
+
+* Possibly invalid URL: https://gtr.ukri.org/projects?ref=EP%2FL014165%2F1 (README.md).
+  The server responds to automated requests with status 202 (Accepted).
 
 ## Downstream dependencies
 

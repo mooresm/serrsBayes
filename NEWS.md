@@ -1,9 +1,8 @@
 # serrsBayes 0.6-2
 
-## Bug Fixes
-
 * Native routines are now called via registered symbols, with `R_forceSymbols` enabled
   (fixes a NOTE in the CRAN checks on r-devel)
+* changed Zenodo link in README to fix NOTE
 
 # serrsBayes 0.6-1
 
