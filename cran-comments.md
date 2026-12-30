@@ -1,16 +1,14 @@
-This is a bug-fix release. The CRAN checks for 0.6-0 are showing an intermittent test ERROR on
-r-devel-linux-x86_64-fedora-gcc and r-oldrel-windows-x86_64, caused by a data race in the
-OpenMP-parallel resampling code.
+This is a bug-fix release. The CRAN checks for 0.6-1 are showing a NOTE on
+ r-devel-linux-x86_64-fedora-clang and r-devel-linux-x86_64-fedora-gcc
+ (ensure forceSymbols = TRUE in dynlib).
 
-* Fixed residual resampling in `fitSpectraSMC`, so that the in-place parallel copy no longer overwrites particles that are still being copied from
-* `resampleParticles` now copies the full spectral signature of each particle
-* `residualResampling` no longer modifies the caller's log-weights
-* Added unit tests for `residualResampling` and `resampleParticles`
+* Native routines are now called via registered symbols instead of character strings
+* `R_forceSymbols(dll, TRUE)` is now called when the package is loaded
 
 ## Test environments
 
 * local: macOS (aarch64), R 4.6.1, Apple clang 21 with OpenMP (1, 2 and 8 threads give identical results)
-* R-hub v2 (`rhub::rhub_check()`): linux, macos, windows, gcc-asan
+* R-hub v2 (`rhub::rhub_check()`): linux, macos, windows, gcc-asan, gcc16
   + <https://github.com/mooresm/serrsBayes/actions/runs/39572089082>
 * R-hub v2 valgrind
   + <https://github.com/mooresm/serrsBayes/actions/runs/39574011600>
@@ -24,12 +22,7 @@ This is a known valgrind false positive for OpenMP.
 
 ## R CMD check results
 
-There were no ERRORs or WARNINGs.
-
-There was 1 NOTE:
-
-* Possibly invalid URL: https://app.codecov.io/gh/mooresm/serrsBayes (Codecov badge in README.md).
-  The URL is valid in a browser, but Codecov does not respond to automated requests.
+There were no ERRORs, WARNINGs nor NOTEs.
 
 ## Downstream dependencies
 

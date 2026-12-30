@@ -74,7 +74,7 @@
 #'   lines(wavenumbers, bl.est + result$expFn[pt,], col="#0000C309")
 #' }
 #' }
-#' @useDynLib serrsBayes
+#' @useDynLib serrsBayes, .registration = TRUE
 #' @importFrom Rcpp evalCpp
 #' @exportPattern "^[[:alpha:]]+"
 "_PACKAGE"

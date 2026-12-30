@@ -21,4 +21,4 @@ importFrom(stats,
   var
 )
 importFrom(truncnorm,rtruncnorm)
-useDynLib(serrsBayes)
+useDynLib(serrsBayes, .registration = TRUE)

@@ -282,7 +282,9 @@ static const R_CallMethodDef CallEntries[] = {
     {NULL, NULL, 0}
 };
 
+void serrsBayes_forceSymbols(DllInfo *dll);
 RcppExport void R_init_serrsBayes(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
+    serrsBayes_forceSymbols(dll);
 }

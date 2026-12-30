@@ -18,7 +18,7 @@
 #'   amp <- c(1000,5000,2000)
 #'   weightedLorentzian(loc,sca,amp,Cal_V)
 weightedLorentzian <- function(location, scale, amplitude, wavelengths) {
-    .Call('_serrsBayes_weightedLorentzian', PACKAGE = 'serrsBayes', location, scale, amplitude, wavelengths)
+    .Call(`_serrsBayes_weightedLorentzian`, location, scale, amplitude, wavelengths)
 }
 
 #' Compute the effective sample size (ESS) of the particles.
@@ -35,7 +35,7 @@ weightedLorentzian <- function(location, scale, amplitude, wavelengths) {
 #' @references
 #' Liu, JS (2001) "Monte Carlo Strategies in Scientific Computing." Springer, NY, pp. 34--36.
 effectiveSampleSize <- function(log_weights) {
-    .Call('_serrsBayes_effectiveSampleSize', PACKAGE = 'serrsBayes', log_weights)
+    .Call(`_serrsBayes_effectiveSampleSize`, log_weights)
 }
 
 #' Update the importance weights of each particle.
@@ -65,7 +65,7 @@ effectiveSampleSize <- function(log_weights) {
 #' Zhou, Johansen & Aston (2015) "Towards Automatic Model Comparison: An Adaptive Sequential Monte Carlo Approach"
 #' \href{https://arxiv.org/abs/1303.3123}{arXiv:1303.3123} [stat.ME]
 reWeightParticles <- function(spectra, peaks, baselines, i, start, sigma, old_weights, alpha, idx) {
-    .Call('_serrsBayes_reWeightParticles', PACKAGE = 'serrsBayes', spectra, peaks, baselines, i, start, sigma, old_weights, alpha, idx)
+    .Call(`_serrsBayes_reWeightParticles`, spectra, peaks, baselines, i, start, sigma, old_weights, alpha, idx)
 }
 
 #' Compute an ancestry vector for residual resampling of the SMC particles.
@@ -79,7 +79,7 @@ reWeightParticles <- function(spectra, peaks, baselines, i, start, sigma, old_we
 #' Douc, Cappe & Moulines (2005) "Comparison of resampling schemes for particle filtering"
 #' In Proc. 4th IEEE Int. Symp. ISPA, pp. 64-69, \doi{10.1109/ISPA.2005.195385}
 residualResampling <- function(log_wt) {
-    .Call('_serrsBayes_residualResampling', PACKAGE = 'serrsBayes', log_wt)
+    .Call(`_serrsBayes_residualResampling`, log_wt)
 }
 
 #' Resample in place to avoid expensive copying of data structures, using a permutation
@@ -97,7 +97,7 @@ residualResampling <- function(log_wt) {
 #' Murray, L.M., Lee, A. & Jacob, P.E. (2015) "Parallel resampling in the particle filter" \href{https://arxiv.org/abs/1301.4019}{arXiv:1301.4019v3}
 #' @seealso \code{\link{residualResampling}}
 resampleParticles <- function(log_weights, ampMx, scaleMx, peaks, baselines, n_y, nwl) {
-    .Call('_serrsBayes_resampleParticles', PACKAGE = 'serrsBayes', log_weights, ampMx, scaleMx, peaks, baselines, n_y, nwl)
+    .Call(`_serrsBayes_resampleParticles`, log_weights, ampMx, scaleMx, peaks, baselines, n_y, nwl)
 }
 
 #' Compute the weighted arithmetic means of the particles.
@@ -109,7 +109,7 @@ resampleParticles <- function(log_weights, ampMx, scaleMx, peaks, baselines, n_y
 #' @return A vector of means, one for each row.
 #' @seealso \code{\link[stats:weighted.mean]{weighted.mean}}
 weightedMean <- function(particles, log_weights) {
-    .Call('_serrsBayes_weightedMean', PACKAGE = 'serrsBayes', particles, log_weights)
+    .Call(`_serrsBayes_weightedMean`, particles, log_weights)
 }
 
 #' Compute the weighted variance of the particles.
@@ -123,7 +123,7 @@ weightedMean <- function(particles, log_weights) {
 #' @return A vector of variances, one for each row.
 #' @seealso \code{\link[Hmisc:wtd.stats]{wtd.var}}
 weightedVariance <- function(particles, log_weights, mean) {
-    .Call('_serrsBayes_weightedVariance', PACKAGE = 'serrsBayes', particles, log_weights, mean)
+    .Call(`_serrsBayes_weightedVariance`, particles, log_weights, mean)
 }
 
 #' Compute the spectral signature using Gaussian peaks.
@@ -143,7 +143,7 @@ weightedVariance <- function(particles, log_weights, mean) {
 #'   amp <- c(1000,5000,2000)
 #'   weightedGaussian(loc,sca,amp,Cal_V)
 weightedGaussian <- function(location, scale, amplitude, wavelengths) {
-    .Call('_serrsBayes_weightedGaussian', PACKAGE = 'serrsBayes', location, scale, amplitude, wavelengths)
+    .Call(`_serrsBayes_weightedGaussian`, location, scale, amplitude, wavelengths)
 }
 
 #' Update all of the parameters using a single Metropolis-Hastings step.
@@ -175,7 +175,7 @@ weightedGaussian <- function(location, scale, amplitude, wavelengths) {
 #' Rosenthal (2000) "Parallel computing and Monte Carlo algorithms" Far East J. Theor. Stat. 4(2): 207--236,
 #' URL: \href{https://www.pphmj.com/abstract/1961.htm}{https://www.pphmj.com/abstract/1961.htm}
 marginalMetropolisUpdate <- function(spectra, n, conc, wavelengths, peakWL, betaMx, scaleMx, sigma, expMx, baselines, sd_mh, priors) {
-    .Call('_serrsBayes_marginalMetropolisUpdate', PACKAGE = 'serrsBayes', spectra, n, conc, wavelengths, peakWL, betaMx, scaleMx, sigma, expMx, baselines, sd_mh, priors)
+    .Call(`_serrsBayes_marginalMetropolisUpdate`, spectra, n, conc, wavelengths, peakWL, betaMx, scaleMx, sigma, expMx, baselines, sd_mh, priors)
 }
 
 #' Sum log-likelihoods of Gaussian.
@@ -197,7 +197,7 @@ marginalMetropolisUpdate <- function(spectra, n, conc, wavelengths, peakWL, beta
 #'   sd <- rep(1,length(x))
 #'   sumDnorm(x,mu,sd)
 sumDnorm <- function(x, mean, sd) {
-    .Call('_serrsBayes_sumDnorm', PACKAGE = 'serrsBayes', x, mean, sd)
+    .Call(`_serrsBayes_sumDnorm`, x, mean, sd)
 }
 
 #' Sum log-likelihoods of i.i.d. lognormal.
@@ -217,7 +217,7 @@ sumDnorm <- function(x, mean, sd) {
 #' x <- rlnorm(100)
 #' sumDlogNorm(x,0,1)
 sumDlogNorm <- function(x, meanlog, sdlog) {
-    .Call('_serrsBayes_sumDlogNorm', PACKAGE = 'serrsBayes', x, meanlog, sdlog)
+    .Call(`_serrsBayes_sumDlogNorm`, x, meanlog, sdlog)
 }
 
 #' Sum log-likelihoods of i.i.d. exponential.
@@ -232,7 +232,7 @@ sumDlogNorm <- function(x, meanlog, sdlog) {
 #' @return log-likelihood of x
 #' @seealso \code{sum(dexp(x, rate, log=TRUE))}
 sumDexp <- function(x, rate) {
-    .Call('_serrsBayes_sumDexp', PACKAGE = 'serrsBayes', x, rate)
+    .Call(`_serrsBayes_sumDexp`, x, rate)
 }
 
 #' Compute the spectral signature using Voigt peaks.
@@ -257,7 +257,7 @@ sumDexp <- function(x, rate) {
 #' Thompson, Cox & Hastings (1987) "Rietveld refinement of Debye--Scherrer synchrotron X-ray data from \eqn{Al_2 O_3},"
 #' J. Appl. Crystallogr. 20(2): 79--83, DOI: \doi{10.1107/S0021889887087090}
 mixedVoigt <- function(location, scale_G, scale_L, amplitude, wavenum) {
-    .Call('_serrsBayes_mixedVoigt', PACKAGE = 'serrsBayes', location, scale_G, scale_L, amplitude, wavenum)
+    .Call(`_serrsBayes_mixedVoigt`, location, scale_G, scale_L, amplitude, wavenum)
 }
 
 #' Compute the pseudo-Voigt mixing ratio for each peak.
@@ -279,7 +279,7 @@ mixedVoigt <- function(location, scale_G, scale_L, amplitude, wavenum) {
 #' Thompson, Cox & Hastings (1987) "Rietveld refinement of Debye--Scherrer synchrotron X-ray data from \eqn{Al_2 O_3},"
 #' J. Appl. Crystallogr. 20(2): 79--83, \doi{10.1107/S0021889887087090}
 getVoigtParam <- function(scale_G, scale_L) {
-    .Call('_serrsBayes_getVoigtParam', PACKAGE = 'serrsBayes', scale_G, scale_L)
+    .Call(`_serrsBayes_getVoigtParam`, scale_G, scale_L)
 }
 
 #' Initialise the vector of Metropolis-Hastings proposals.
@@ -290,7 +290,7 @@ getVoigtParam <- function(scale_G, scale_L) {
 #' @param T_Prop_Theta Vector of logarithms of the MH proposals
 #' @return Vector of proposals
 copyLogProposals <- function(nPK, T_Prop_Theta) {
-    .Call('_serrsBayes_copyLogProposals', PACKAGE = 'serrsBayes', nPK, T_Prop_Theta)
+    .Call(`_serrsBayes_copyLogProposals`, nPK, T_Prop_Theta)
 }
 
 #' Compute the log-likelihood.
@@ -312,7 +312,7 @@ copyLogProposals <- function(nPK, T_Prop_Theta) {
 #' @param ruMx product of Ru from the Demmler-Reinsch factorisation
 #' @return The logarithm of the likelihood.
 computeLogLikelihood <- function(obsi, lambda, prErrNu, prErrSS, basisMx, eigVal, precMx, xTx, aMx, ruMx) {
-    .Call('_serrsBayes_computeLogLikelihood', PACKAGE = 'serrsBayes', obsi, lambda, prErrNu, prErrSS, basisMx, eigVal, precMx, xTx, aMx, ruMx)
+    .Call(`_serrsBayes_computeLogLikelihood`, obsi, lambda, prErrNu, prErrSS, basisMx, eigVal, precMx, xTx, aMx, ruMx)
 }
 
 #' Update the parameters of the Voigt peaks using marginal Metropolis-Hastings.
@@ -342,6 +342,6 @@ computeLogLikelihood <- function(obsi, lambda, prErrNu, prErrSS, basisMx, eigVal
 #' Rosenthal (2000) "Parallel computing and Monte Carlo algorithms" Far East J. Theor. Stat. 4(2): 207--236,
 #' URL: \href{https://www.pphmj.com/abstract/1961.htm}{https://www.pphmj.com/abstract/1961.htm}
 mhUpdateVoigt <- function(spectra, n, kappa, conc, wavenum, thetaMx, logThetaMx, mhChol, priors) {
-    .Call('_serrsBayes_mhUpdateVoigt', PACKAGE = 'serrsBayes', spectra, n, kappa, conc, wavenum, thetaMx, logThetaMx, mhChol, priors)
+    .Call(`_serrsBayes_mhUpdateVoigt`, spectra, n, kappa, conc, wavenum, thetaMx, logThetaMx, mhChol, priors)
 }
 
